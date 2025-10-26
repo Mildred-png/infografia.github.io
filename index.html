@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Infografía: Desarrollo Comunitario</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --color-bg: #f0f4f8;
+        --color-card: #ffffff;
+        --color-text-primary: #1B748D;
+        --color-text-secondary: #FF8267;
+        --color-accent1: #8772D3;
+        --color-accent2: #55DF7E;
+        --color-accent3: #FFCF66;
+        --font-sans: "Inter", sans-serif;
+        --title: #09A7D6;
+      }
+      body {
+        font-family: var(--font-sans);
+        background-color: var(--color-bg);
+        color: var(--color-text-primary);
+      }
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-weight: 700;
+        color: var(--title);
+      }
+      .chart-container {
+        position: relative;
+        width: 100%;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+        height: 300px;
+        max-height: 400px;
+      }
+      @media (min-width: 768px) {
+        .chart-container {
+          height: 350px;
+        }
+      }
+      .timeline-item {
+        position: relative;
+        padding-left: 30px;
+        padding-bottom: 24px;
+        border-left: 3px solid var(--color-text-secondary);
+      }
+      .timeline-item:last-child {
+        border-left-color: transparent;
+        padding-bottom: 0;
+      }
+      .timeline-dot {
+        position: absolute;
+        left: -11px;
+        top: 0;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background-color: var(--color-text-secondary);
+        border: 3px solid var(--color-bg);
+      }
+      .timeline-date {
+        font-weight: 700;
+        color: var(--color-text-secondary);
+        font-size: 1.125rem;
+      }
+    </style>
+  </head>
+  <body class="antialiased">
+    <header class="bg-white shadow-md">
+      <div class="container mx-auto px-6 py-8 text-center">
+        <h1
+          class="text-4xl md:text-5xl font-bold"
+          style="color: var(--title)"
+        >
+          ¿Qué es el Desarrollo Comunitario?
+        </h1>
+        <p
+          class="mt-4 text-lg md:text-xl"
+          style="color: var(--color-text-secondary)"
+        >
+          Un vistazo a sus orígenes, principios y perspectivas teóricas clave.
+        </p>
+        <p class="mt-4 text-lg md:text-l" style="color: var(--color-accent1)">
+          Por: Mildred González Hernández
+        </p>
+      </div>
+    </header>
+
+    <main class="container mx-auto p-6">
+      <section class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8 items-stretch">
+        <div class="bg-white rounded-lg shadow-md p-6">
+          <h2
+            class="text-3xl mb-4 pb-2 border-b-2"
+            style="border-color: var(--color-text-secondary)"
+          >
+            Definición y Orígenes
+          </h2>
+          <p class="mb-6 text-base text-gray-700">
+            El Desarrollo Comunitario es un concepto fundamental en las ciencias
+            sociales, enfocado en la mejora colectiva de las condiciones de
+            vida. Su definición formal y sus raíces históricas revelan una
+            evolución desde el control colonial hasta la acción social
+            participativa.
+          </p>
+          <div
+            class="bg-blue-50 border-l-4 border-blue-500 p-4 rounded-r-lg"
+            style="
+              border-color: var(--color-text-secondary);
+              background-color: #eff6ff;
+            "
+          >
+            <h3 class="text-xl font-bold mb-2">Definición Clave (ONU, 1956)</h3>
+            <blockquote class="text-base italic text-gray-700">
+              "Conjunto de procedimientos donde los habitantes unen sus
+              esfuerzos a los poderes públicos para mejorar la situación
+              económica, social y cultural de las colectividades y permitirles
+              contribuir al progreso del país."
+            </blockquote>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-lg shadow-md p-6">
+          <h3 class="text-2xl font-bold mb-6 text-center">
+            Evolución Histórica
+          </h3>
+          <p class="mb-6 text-base text-gray-700 text-center">
+            El concepto no surgió de la nada; su enfoque ha cambiado
+            drásticamente a lo largo del siglo XX.
+          </p>
+          <div class="relative">
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-date">1920s</div>
+              <p class="text-base text-gray-700">
+                Surge en colonias inglesas de África y Asia, inicialmente como
+                una forma de "mejor control sobre las poblaciones sometidas".
+              </p>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-date">~1950</div>
+              <p class="text-base text-gray-700">
+                Comienza a usarse como técnica de acción social para mejorar las
+                condiciones de vida en esas mismas regiones.
+              </p>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-date">Auge</div>
+              <p class="text-base text-gray-700">
+                Cobra su mayor fuerza durante el período de descolonización,
+                redefiniendo su propósito hacia la autodeterminación.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="bg-white rounded-lg shadow-md p-6 mb-8">
+        <h2
+          class="text-3xl mb-4 pb-2 border-b-2 text-center"
+          style="border-color: var(--color-text-secondary)"
+        >
+          Los 5 Principios Fundamentales
+        </h2>
+        <p class="max-w-3xl mx-auto text-center text-base text-gray-700 mb-6">
+          El Desarrollo Comunitario se sostiene sobre cinco pilares
+          interconectados que definen su filosofía y su práctica. Todos son
+          igualmente esenciales para un proceso exitoso, como lo muestra este
+          radar.
+        </p>
+        <div class="chart-container">
+          <canvas id="principlesChart"></canvas>
+        </div>
+        <div
+          class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4 mt-6 text-center"
+        >
+          <div class="p-2">
+            <h4
+              class="font-bold text-lg"
+              style="color: var(--color-text-secondary)"
+            >
+              1. Participación
+            </h4>
+            <p class="text-sm text-gray-600">
+              El eje central. Un proceso colectivo, libre y real en todas las
+              fases.
+            </p>
+          </div>
+          <div class="p-2">
+            <h4 class="font-bold text-lg" style="color: var(--color-accent1)">
+              2. Ser Humano
+            </h4>
+            <p class="text-sm text-gray-600">
+              Sujeto y objeto del desarrollo, visto como un recurso estratégico.
+            </p>
+          </div>
+          <div class="p-2">
+            <h4 class="font-bold text-lg" style="color: var(--color-accent2)">
+              3. Proceso Educativo
+            </h4>
+            <p class="text-sm text-gray-600">
+              Busca cambios cualitativos en actitudes y comportamientos. Forma,
+              no solo informa.
+            </p>
+          </div>
+          <div class="p-2">
+            <h4 class="font-bold text-lg" style="color: var(--color-accent3)">
+              4. Bienestar Social
+            </h4>
+            <p class="text-sm text-gray-600">
+              La meta final. Mejora de la calidad de vida con crecimiento
+              armónico.
+            </p>
+          </div>
+          <div class="p-2">
+            <h4 class="font-bold text-lg" style="color: #8772D3">
+              5. Autonomía
+            </h4>
+            <p class="text-sm text-gray-600">
+              Capacidad de la comunidad para tener un proyecto propio y actuar
+              con libertad.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8 items-stretch">
+        <div class="bg-white rounded-lg shadow-md p-6">
+          <h2
+            class="text-3xl mb-4 pb-2 border-b-2"
+            style="border-color: var(--color-text-secondary)"
+          >
+            Los 4 Alcances del Concepto
+          </h2>
+          <p class="mb-6 text-base text-gray-700">
+            La expresión "Desarrollo de la Comunidad" no es monolítica. Se
+            utiliza para describir cuatro alcances o facetas distintas, pero
+            complementarias, que definen su aplicación en el mundo real.
+          </p>
+          <div class="chart-container h-80 max-h-96">
+            <canvas id="scopesChart"></canvas>
+          </div>
+        </div>
+
+        <div
+          class="bg-white rounded-lg shadow-md p-6 flex flex-col justify-center"
+        >
+          <h3 class="text-2xl font-bold mb-6 text-center">
+            Explicación de los Alcances
+          </h3>
+          <ul class="space-y-4">
+            <li class="flex items-start">
+              <span
+                class="flex-shrink-0 w-6 h-6 rounded-full mr-3 mt-1"
+                style="background-color: var(--color-text-primary)"
+              ></span>
+              <div>
+                <h4 class="font-bold text-lg">1. Como Método</h4>
+                <p class="text-base text-gray-700">
+                  Una tecnología social que aplica conocimientos de las ciencias
+                  sociales para modificar la realidad.
+                </p>
+              </div>
+            </li>
+            <li class="flex items-start">
+              <span
+                class="flex-shrink-0 w-6 h-6 rounded-full mr-3 mt-1"
+                style="background-color: var(--color-text-secondary)"
+              ></span>
+              <div>
+                <h4 class="font-bold text-lg">2. Como Programa</h4>
+                <p class="text-base text-gray-700">
+                  Un conjunto de actividades y proyectos planificados con
+                  objetivos concretos.
+                </p>
+              </div>
+            </li>
+            <li class="flex items-start">
+              <span
+                class="flex-shrink-0 w-6 h-6 rounded-full mr-3 mt-1"
+                style="background-color: var(--color-accent1)"
+              ></span>
+              <div>
+                <h4 class="font-bold text-lg">3. Como Proceso Inducido</h4>
+                <p class="text-base text-gray-700">
+                  Una serie de cambios deliberados y voluntarios para alcanzar
+                  una meta.
+                </p>
+              </div>
+            </li>
+            <li class="flex items-start">
+              <span
+                class="flex-shrink-0 w-6 h-6 rounded-full mr-3 mt-1"
+                style="background-color: var(--color-accent2)"
+              ></span>
+              <div>
+                <h4 class="font-bold text-lg">4. Como Movimiento</h4>
+                <p class="text-base text-gray-700">
+                  Una acción con un fuerte componente ideológico y social que
+                  busca una transformación.
+                </p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="bg-white rounded-lg shadow-md p-6">
+        <h2
+          class="text-3xl mb-4 pb-2 border-b-2 text-center"
+          style="border-color: var(--color-text-secondary)"
+        >
+          Perspectivas de Teóricos Clave
+        </h2>
+        <p class="max-w-3xl mx-auto text-center text-base text-gray-700 mb-6">
+          Diferentes teóricos han aportado matices importantes al concepto,
+          dependiendo de su contexto geográfico y filosófico. Este gráfico
+          compara el nivel de énfasis que tres teóricos clave ponen en
+          diferentes enfoques.
+        </p>
+        <div class="chart-container h-96 max-h-[450px]">
+          <canvas id="theoristsChart"></canvas>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
+          <div class="border rounded-lg p-4">
+            <h4 class="font-bold text-xl text-center mb-2">
+              Ezequiel Ander-Egg
+            </h4>
+            <p class="text-sm text-gray-700">
+              <strong style="color: var(--color-text-secondary)"
+                >Énfasis:</strong
+              >
+              Lo Psico-social. Considera que las actitudes y deseos generados en
+              la población son
+              <strong class="underline">más importantes</strong> que el
+              contenido material de los proyectos. Su eje es la participación
+              popular.
+            </p>
+          </div>
+          <div class="border rounded-lg p-4">
+            <h4 class="font-bold text-xl text-center mb-2">Rudolf Rezsohazy</h4>
+            <p class="text-sm text-gray-700">
+              <strong style="color: var(--color-accent1)">Énfasis:</strong>
+              Acción Sistemática. Requiere planificación y evaluación para un
+              "progreso global". Lo ve como un "progreso en el arte de vivir",
+              donde la participación es el acceso a las decisiones.
+            </p>
+          </div>
+          <div class="border rounded-lg p-4">
+            <h4 class="font-bold text-xl text-center mb-2">
+              J. M.ª Quintana C.
+            </h4>
+            <p class="text-sm text-gray-700">
+              <strong style="color: var(--color-accent2)">Énfasis:</strong>
+              Proceso Pedagógico. Lo concibe como una
+              <strong class="underline">liberación</strong> de grupos oprimidos,
+              que pasa necesariamente por la educación y la concienciación. Nace
+              de la educación de adultos.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="bg-white rounded-lg shadow-md p-6 mt-8">
+        <h2 class="text-3xl mb-4 pb-2 border-b-2 text-center" style="border-color: var(--color-text-secondary);">Conclusión Personal</h2>
+        <p class="max-w-3xl mx-auto text-center text-lg text-gray-700">
+            En conclusión, el desarrollo comunitario es más que un simple método o programa; es una <strong>filosofía de acción</strong> que se fundamenta en la <strong>participación activa</strong> y la <strong>concienciación</strong> de la población. Su verdadero éxito no se mide solo en obras materiales, sino en el <strong>fortalecimiento del tejido social</strong> y en la capacidad de la comunidad para <strong>gestionar su propio futuro</strong> de manera autónoma y sostenible.
+        </p>
+    </section>
+    </main>
+
+    <footer
+      class="text-center py-8 px-6 mt-8 border-t"
+      style="border-color: var(--color-text-secondary)"
+    >
+      <p class="text-sm text-gray-600">
+        Infografía generada basada en las fuentes:
+        <br />
+        Carvajal Burbano, A. (s.f.). APUNTES SOBRE DESARROLLO COMUNITARIO.
+        <br />
+        Del Moral Vico, A. (s.f.). El desarrollo comunitario en la obra de los
+        teóricos más representativos.
+      </p>
+    </footer>
+
+    <script>
+      window.onload = function () {
+        const tooltipTitleCallback = (tooltipItems) => {
+          const item = tooltipItems[0];
+          if (!item) return "";
+          let label = item.chart.data.labels[item.dataIndex];
+          if (Array.isArray(label)) {
+            return label.join(" ");
+          } else {
+            return label;
+          }
+        };
+
+        function wrapLabels(label) {
+          if (typeof label === "string" && label.length > 16) {
+            const words = label.split(" ");
+            const lines = [];
+            let currentLine = "";
+            for (const word of words) {
+              if (
+                (currentLine + " " + word).trim().length > 16 &&
+                currentLine.length > 0
+              ) {
+                lines.push(currentLine);
+                currentLine = word;
+              } else {
+                currentLine = (currentLine + " " + word).trim();
+              }
+            }
+            if (currentLine.length > 0) {
+              lines.push(currentLine);
+            }
+            return lines;
+          }
+          return label;
+        }
+
+        const chartColors = [
+        "#1B748D",
+        "#FF8267",
+        "#8772D3",
+        "#55DF7E",
+        "#FFCF66",
+        ];
+
+        const principlesCtx = document
+          .getElementById("principlesChart")
+          .getContext("2d");
+        const principlesLabels = [
+          "Participación",
+          "Ser Humano (Sujeto)",
+          "Proceso Educativo",
+          "Bienestar Social",
+          "Autonomía",
+        ].map(wrapLabels);
+
+        new Chart(principlesCtx, {
+          type: "radar",
+          data: {
+            labels: principlesLabels,
+            datasets: [
+              {
+                label: "Importancia del Principio",
+                data: [10, 10, 10, 10, 10],
+                backgroundColor: "rgba(255, 130, 103, 0.2)",
+                borderColor: "rgba(255, 130, 103, 1)",
+                borderWidth: 2,
+                pointBackgroundColor: "rgba(255, 130, 103, 1)",
+                pointBorderColor: "#fff",
+                pointHoverBackgroundColor: "#fff",
+                pointHoverBorderColor: "rgba(255, 130, 103, 1)",
+              },
+            ],
+          },
+          options: {
+            maintainAspectRatio: false,
+            responsive: true,
+            scales: {
+              r: {
+                angleLines: {
+                  color: "rgba(9, 167, 214, 0.6)",
+                },
+                grid: {
+                  color: "rgba(9, 167, 214, 0.6)",
+                },
+                pointLabels: {
+                  font: {
+                    size: 12,
+                    weight: "bold",
+                  },
+                  color: "#09A7D6",
+                },
+                ticks: {
+                  display: false,
+                  beginAtZero: true,
+                  max: 10,
+                  stepSize: 2,
+                },
+              },
+            },
+            plugins: {
+              legend: {
+                display: false,
+              },
+              tooltip: {
+                callbacks: {
+                  title: (tooltipItems) => {
+                    const item = tooltipItems[0];
+                    if (!item) return "";
+                    let label =
+                      item.chart.data.labels[item.datasetIndex][item.dataIndex];
+                    if (Array.isArray(label)) {
+                      return label.join(" ");
+                    } else {
+                      return label;
+                    }
+                  },
+                },
+              },
+            },
+          },
+        });
+
+        const scopesCtx = document
+          .getElementById("scopesChart")
+          .getContext("2d");
+        const scopesLabels = [
+          "Como Método",
+          "Como Programa",
+          "Proceso Inducido",
+          "Como Movimiento",
+        ].map(wrapLabels);
+
+        new Chart(scopesCtx, {
+          type: "doughnut",
+          data: {
+            labels: scopesLabels,
+            datasets: [
+              {
+                label: "Alcances del Concepto",
+                data: [25, 25, 25, 25],
+                backgroundColor: chartColors,
+                borderColor: "#ffffff",
+                borderWidth: 3,
+              },
+            ],
+          },
+          options: {
+            maintainAspectRatio: false,
+            responsive: true,
+            plugins: {
+              legend: {
+                position: "bottom",
+                labels: {
+                  font: {
+                    size: 12,
+                  },
+                  color: "#09A7D6",
+                  padding: 15,
+                },
+              },
+              tooltip: {
+                callbacks: {
+                  title: tooltipTitleCallback,
+                },
+              },
+            },
+          },
+        });
+
+        const theoristsCtx = document
+          .getElementById("theoristsChart")
+          .getContext("2d");
+        const theoristsLabels = [
+          "Ezequiel Ander-Egg",
+          "Rudolf Rezsohazy",
+          "J. M.ª Quintana Cabanas",
+        ].map(wrapLabels);
+
+        new Chart(theoristsCtx, {
+          type: "bar",
+          data: {
+            labels: theoristsLabels,
+            datasets: [
+              {
+                label: "Enfoque Psico-social",
+                data: [10, 5, 5],
+                backgroundColor: chartColors[0],
+                borderColor: chartColors[0],
+                borderWidth: 1,
+              },
+              {
+                label: "Enfoque Sistemático",
+                data: [3, 10, 3],
+                backgroundColor: chartColors[1],
+                borderColor: chartColors[1],
+                borderWidth: 1,
+              },
+              {
+                label: "Enfoque Pedagógico",
+                data: [5, 3, 10],
+                backgroundColor: chartColors[2],
+                borderColor: chartColors[2],
+                borderWidth: 1,
+              },
+            ],
+          },
+          options: {
+            maintainAspectRatio: false,
+            responsive: true,
+            scales: {
+              y: {
+                beginAtZero: true,
+                title: {
+                  display: true,
+                  text: "Nivel de Énfasis (Relativo)",
+                  color: "#09A7D6",
+                  font: {
+                    weight: "bold",
+                  },
+                },
+                ticks: {
+                  color: "#09A7D6",
+                },
+                grid: {
+                  color: "rgba(9, 167, 214, 0.6)",
+                },
+              },
+              x: {
+                ticks: {
+                  color: "#09A7D6",
+                  font: {
+                    size: 12,
+                  },
+                },
+                grid: {
+                  display: false,
+                },
+              },
+            },
+            plugins: {
+              legend: {
+                position: "bottom",
+                labels: {
+                  color: "#09A7D6",
+                },
+              },
+              tooltip: {
+                callbacks: {
+                  title: tooltipTitleCallback,
+                },
+              },
+            },
+          },
+        });
+      };
+    </script>
+  </body>
+</html>
